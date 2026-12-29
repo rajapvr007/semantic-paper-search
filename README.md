@@ -10,14 +10,14 @@ The main question: **does searching by meaning really find better papers than ma
 
 | Method | Recall@5 | Precision@5 | Median search time |
 |---|---|---|---|
-| Keyword (TF-IDF) | 63.7% | 13.9% | 9.4 ms |
-| **Meaning (embeddings + FAISS)** | **73.8%** | **16.4%** | **7.2 ms** |
+| Keyword (TF-IDF) | 63.7% | 13.9% | 6.4 ms |
+| **Meaning (embeddings + FAISS)** | **73.8%** | **16.4%** | 7.3 ms |
 
 ![Bar chart of Recall@5 for both methods](results/comparison.png)
 
 - **Recall@5** is the share of the correct papers that appear in the top 5, averaged over all questions.
 - **Precision@5** looks low because 277 of the 300 questions have only one correct paper. A perfect search would score 22.6%.
-- Search times are from one desktop computer (Intel i9-12900K, no graphics card).
+- Both methods are about equally fast here. Times are from one desktop computer (Intel i9-12900K, no graphics card).
 
 ### Neither method always wins
 

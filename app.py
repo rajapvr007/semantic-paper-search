@@ -47,7 +47,7 @@ except FileNotFoundError as error:
     st.stop()
 
 with st.form("search"):
-    question = st.text_input("Question", placeholder="Does vitamin D reduce infection risk?")
+    question = st.text_input("Question", placeholder="Is vitamin D deficiency common around the world?")
     method = st.radio("Search by", ["Meaning", "Keyword"], horizontal=True)
     searched = st.form_submit_button("Search", type="primary")
 
@@ -57,7 +57,9 @@ if searched:
     start = time.perf_counter()
     hits = engine.search(question)
     milliseconds = (time.perf_counter() - start) * 1000
-    st.session_state.result = {"question": question, "hits": hits, "ms": milliseconds}
+    st.session_state.result = {
+        "question": question, "method": method, "hits": hits, "ms": milliseconds
+    }
     st.session_state.answer = None
 
 if result := st.session_state.get("result"):
@@ -66,12 +68,16 @@ if result := st.session_state.get("result"):
     elif not result["hits"]:
         st.info("No matching papers found. Try other words, or search by meaning.")
     else:
+        st.caption(f"Results for: {plain(result['question'])} ({result['method']})")
         if st.button("Write answer"):
-            encoder, generate = get_encoder(), get_generator()
-            with st.spinner("Reading the papers..."):
-                st.session_state.answer = answer.write_answer(
-                    result["question"], result["hits"], encoder, generate
-                )
+            try:
+                encoder, generate = get_encoder(), get_generator()
+                with st.spinner("Reading the papers..."):
+                    st.session_state.answer = answer.write_answer(
+                        result["question"], result["hits"], encoder, generate
+                    )
+            except Exception as error:  # Whatever went wrong, still show the papers.
+                st.error(f"Could not write an answer: {error}")
         if written := st.session_state.answer:
             st.subheader("Answer")
             st.markdown(plain(written.text))

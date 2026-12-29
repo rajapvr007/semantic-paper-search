@@ -57,3 +57,23 @@ def test_missing_data_shows_how_to_fix(page, monkeypatch):
     monkeypatch.setattr("paper_search.data.load_papers", missing)
     page.run()
     assert "python -m paper_search.data" in page.error[0].value
+
+
+def test_answer_failure_keeps_results_visible(page, monkeypatch):
+    def broken():
+        raise OSError("download failed")
+
+    monkeypatch.setattr("paper_search.answer.load_generator", broken)
+    search(page, "vitamin")
+    page.button[1].click().run()
+    assert not page.exception
+    assert "download failed" in page.error[0].value
+    assert "Vitamin D" in page.expander[0].label
+
+
+def test_results_say_which_question_and_method(page):
+    search(page, "vitamin")
+    page.text_input[0].set_value("heart")
+    page.button[1].click().run()
+    captions = " ".join(caption.value for caption in page.caption)
+    assert "Results for: vitamin (Meaning)" in captions

@@ -10,8 +10,8 @@ from paper_search.data import Hit
 
 MODEL_NAME = "Qwen/Qwen2.5-1.5B-Instruct"
 NO_ANSWER = "The papers found do not answer this question."
-# Below this similarity, the papers are treated as off-topic. Chosen by hand
-# from a few trial questions: off-topic ones scored 0.16 to 0.43.
+# Below this similarity, the papers are treated as off-topic. Chosen by hand from
+# a few trial questions, so it is a rough filter: it can be wrong both ways.
 MIN_MATCH = 0.5
 
 INSTRUCTIONS = (
