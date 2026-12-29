@@ -1,0 +1,7 @@
+scikit-learn
+sentence-transformers
+faiss-cpu
+transformers
+streamlit
+matplotlib
+pytest
